@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Patient Assessment Forms</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      padding: 20px;
+    }
+    .container {
+      max-width: 650px;
+      margin: 0 auto;
+      background: white;
+      border-radius: 12px;
+      padding: 30px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+    }
+    h1 { color: #1e293b; margin-bottom: 10px; font-size: 24px; }
+    .subtitle { color: #64748b; margin-bottom: 30px; font-size: 14px; }
+    .form-group { margin-bottom: 20px; }
+    label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: #334155;
+      font-size: 14px;
+    }
+    select, input[type="text"], input[type="date"], input[type="number"], textarea {
+      width: 100%;
+      padding: 12px;
+      border: 2px solid #e2e8f0;
+      border-radius: 8px;
+      font-size: 14px;
+      transition: border-color 0.2s;
+    }
+    select:focus, input:focus, textarea:focus {
+      outline: none;
+      border-color: #667eea;
+    }
+    textarea { min-height: 80px; resize: vertical; }
+    button {
+      width: 100%;
+      padding: 16px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 20px;
+      transition: transform 0.2s;
+    }
+    button:hover { transform: translateY(-2px); }
+    button:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+    }
+    .success, .error {
+      padding: 20px;
+      border-radius: 8px;
+      color: white;
+      text-align: center;
+      margin-top: 20px;
+    }
+    .success { background: #10b981; }
+    .error { background: #ef4444; }
+    .hidden { display: none; }
+    .form-selector {
+      background: #f1f5f9;
+      padding: 20px;
+      border-radius: 8px;
+      margin-bottom: 30px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>📋 Patient Assessment Forms</h1>
+    <p class="subtitle">Please complete the form about your condition</p>
+    
+    <!-- Form Type Selector -->
+    <div class="form-selector">
+      <label>Select Assessment Form *</label>
+      <select id="formTypeSelector" required>
+        <option value="">Choose a form...</option>
+        <option value="PatientShoulderAssessment">Shoulder Injury Self Assessment</option>
+        <option value="PatientKneeScore">Subjective Knee Score Questionnaire</option>
+        <option value="PatientRAND36">RAND-36 Health Status Questionnaire</option>
+      </select>
+    </div>
+
+    <!-- Patient Info (shown for all forms) -->
+    <div id="patientInfo" class="hidden">
+      <div class="form-group">
+        <label>Full Name *</label>
+        <input type="text" id="patientName" required>
+      </div>
+      <div class="form-group">
+        <label>Date of Birth *</label>
+        <input type="date" id="dob" required>
+      </div>
+      <div class="form-group">
+        <label>Date of Accident/Injury *</label>
+        <input type="date" id="doi" required>
+      </div>
+    </div>
+
+    <!-- Shoulder Form -->
+    <form id="shoulderForm" class="hidden">
+      <h2 style="margin-bottom: 20px; color: #475569;">Shoulder Assessment</h2>
+      <div class="form-group">
+        <label>1. Use back pocket</label>
+        <select name="task_1" required>
+          <option value="">Select...</option>
+          <option value="normal">Normal</option>
+          <option value="mild">Mild Compromise</option>
+          <option value="difficult">Difficult</option>
+          <option value="very_difficult">Very Difficult</option>
+          <option value="unable">Unable</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>2. Wipe after bowel movement</label>
+        <select name="task_2" required>
+          <option value="">Select...</option>
+          <option value="normal">Normal</option>
+          <option value="mild">Mild Compromise</option>
+          <option value="difficult">Difficult</option>
+          <option value="very_difficult">Very Difficult</option>
+          <option value="unable">Unable</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>3. Wash opposite underarm</label>
+        <select name="task_3" required>
+          <option value="">Select...</option>
+          <option value="normal">Normal</option>
+          <option value="mild">Mild Compromise</option>
+          <option value="difficult">Difficult</option>
+          <option value="very_difficult">Very Difficult</option>
+          <option value="unable">Unable</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>4. Eat with fork or spoon</label>
+        <select name="task_4" required>
+          <option value="">Select...</option>
+          <option value="normal">Normal</option>
+          <option value="mild">Mild Compromise</option>
+          <option value="difficult">Difficult</option>
+          <option value="very_difficult">Very Difficult</option>
+          <option value="unable">Unable</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>5. Comb hair</label>
+        <select name="task_5" required>
+          <option value="">Select...</option>
+          <option value="normal">Normal</option>
+          <option value="mild">Mild Compromise</option>
+          <option value="difficult">Difficult</option>
+          <option value="very_difficult">Very Difficult</option>
+          <option value="unable">Unable</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Additional Comments</label>
+        <textarea name="comments"></textarea>
+      </div>
+      <button type="submit" class="submitBtn">Submit Shoulder Assessment</button>
+    </form>
+
+    <!-- Knee Form -->
+    <form id="kneeForm" class="hidden">
+      <h2 style="margin-bottom: 20px; color: #475569;">Knee Assessment</h2>
+      <div class="form-group">
+        <label>1. Frequency of knee pain</label>
+        <select name="pain_frequency" required>
+          <option value="">Select...</option>
+          <option value="never">Never</option>
+          <option value="rarely">Rarely</option>
+          <option value="sometimes">Sometimes</option>
+          <option value="often">Often</option>
+          <option value="constant">Constant</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>2. Severity of knee pain (0-10)</label>
+        <input type="number" name="pain_severity" min="0" max="10" required>
+      </div>
+      <div class="form-group">
+        <label>3. Difficulty walking</label>
+        <select name="difficulty_walking" required>
+          <option value="">Select...</option>
+          <option value="none">No difficulty</option>
+          <option value="slight">Slight difficulty</option>
+          <option value="moderate">Moderate difficulty</option>
+          <option value="severe">Severe difficulty</option>
+          <option value="unable">Unable</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>4. Difficulty with stairs</label>
+        <select name="difficulty_stairs" required>
+          <option value="">Select...</option>
+          <option value="none">No difficulty</option>
+          <option value="slight">Slight difficulty</option>
+          <option value="moderate">Moderate difficulty</option>
+          <option value="severe">Severe difficulty</option>
+          <option value="unable">Unable</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>5. Swelling</label>
+        <select name="swelling" required>
+          <option value="">Select...</option>
+          <option value="none">None</option>
+          <option value="mild">Mild</option>
+          <option value="moderate">Moderate</option>
+          <option value="severe">Severe</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Additional Comments</label>
+        <textarea name="comments"></textarea>
+      </div>
+      <button type="submit" class="submitBtn">Submit Knee Assessment</button>
+    </form>
+
+    <!-- RAND-36 Form -->
+    <form id="rand36Form" class="hidden">
+      <h2 style="margin-bottom: 20px; color: #475569;">RAND-36 Health Status</h2>
+      <div class="form-group">
+        <label>1. General health</label>
+        <select name="general_health" required>
+          <option value="">Select...</option>
+          <option value="excellent">Excellent</option>
+          <option value="very_good">Very Good</option>
+          <option value="good">Good</option>
+          <option value="fair">Fair</option>
+          <option value="poor">Poor</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>2. Vigorous activities (running, lifting heavy objects)</label>
+        <select name="vigorous_activities" required>
+          <option value="">Select...</option>
+          <option value="not_limited">Not limited at all</option>
+          <option value="limited_little">Limited a little</option>
+          <option value="limited_lot">Limited a lot</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>3. Climbing several flights of stairs</label>
+        <select name="climbing_stairs" required>
+          <option value="">Select...</option>
+          <option value="not_limited">Not limited at all</option>
+          <option value="limited_little">Limited a little</option>
+          <option value="limited_lot">Limited a lot</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>4. How much pain interferes with work?</label>
+        <select name="pain_interference" required>
+          <option value="">Select...</option>
+          <option value="not_at_all">Not at all</option>
+          <option value="a_little_bit">A little bit</option>
+          <option value="moderately">Moderately</option>
+          <option value="quite_a_bit">Quite a bit</option>
+          <option value="extremely">Extremely</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>5. Energy level</label>
+        <select name="energy" required>
+          <option value="">Select...</option>
+          <option value="all_the_time">All of the time</option>
+          <option value="most_time">Most of the time</option>
+          <option value="good_bit">A good bit of the time</option>
+          <option value="some_time">Some of the time</option>
+          <option value="little_time">A little of the time</option>
+          <option value="none_time">None of the time</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Additional Comments</label>
+        <textarea name="comments"></textarea>
+      </div>
+      <button type="submit" class="submitBtn">Submit Health Assessment</button>
+    </form>
+
+    <div id="message"></div>
+  </div>
+
+  <script>
+const BASE44_URL = 'https://68ec25ea973c61eb58541061.base44.workers.dev';
+    const urlParams = new URLSearchParams(window.location.search);
+    const sessionCode = urlParams.get('session');
+
+    if (!sessionCode) {
+      document.getElementById('message').innerHTML = '<div class="error">Invalid link - no session code</div>';
+      document.getElementById('formTypeSelector').disabled = true;
+    }
+
+    // Show patient info when form type selected
+    document.getElementById('formTypeSelector').addEventListener('change', (e) => {
+      const formType = e.target.value;
+      document.getElementById('patientInfo').classList.remove('hidden');
+      document.getElementById('shoulderForm').classList.add('hidden');
+      document.getElementById('kneeForm').classList.add('hidden');
+      document.getElementById('rand36Form').classList.add('hidden');
+
+      if (formType === 'PatientShoulderAssessment') {
+        document.getElementById('shoulderForm').classList.remove('hidden');
+      } else if (formType === 'PatientKneeScore') {
+        document.getElementById('kneeForm').classList.remove('hidden');
+      } else if (formType === 'PatientRAND36') {
+        document.getElementById('rand36Form').classList.remove('hidden');
+      }
+    });
+
+    // Handle form submissions
+    async function handleSubmit(e, formType) {
+      e.preventDefault();
+      
+      const btn = e.target.querySelector('.submitBtn');
+      btn.disabled = true;
+      btn.textContent = 'Submitting...';
+
+      const formData = new FormData(e.target);
+      const answers = {};
+      for (let [key, value] of formData.entries()) {
+        answers[key] = value;
+      }
+
+      const patientName = document.getElementById('patientName').value;
+      const dob = document.getElementById('dob').value;
+      const doi = document.getElementById('doi').value;
+
+      answers.dob = dob;
+      answers.doi = doi;
+
+      try {
+        const response = await fetch(`${BASE44_URL}/functions/submitPatientForm`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            formType: formType,
+            sessionCode: sessionCode,
+            patientName: patientName,
+            patientId: 'temp-' + Date.now(),
+            caseId: 'temp-case',
+            wcNumber: 'N/A',
+            answers: answers,
+            signature: 'patient-signature-' + Date.now(),
+            signerName: patientName
+          })
+        });
+
+        const result = await response.json();
+
+        if (result.success) {
+          document.getElementById('message').innerHTML = '<div class="success">✅ Form submitted successfully! Thank you.</div>';
+          document.getElementById('formTypeSelector').disabled = true;
+          document.getElementById('patientInfo').classList.add('hidden');
+          e.target.classList.add('hidden');
+        } else {
+          throw new Error(result.error || 'Submission failed');
+        }
+      } catch (error) {
+        document.getElementById('message').innerHTML = `<div class="error">❌ Error: ${error.message}</div>`;
+        btn.disabled = false;
+        btn.textContent = e.target.id === 'shoulderForm' ? 'Submit Shoulder Assessment' 
+          : e.target.id === 'kneeForm' ? 'Submit Knee Assessment' 
+          : 'Submit Health Assessment';
+      }
+    }
+
+    document.getElementById('shoulderForm').addEventListener('submit', (e) => handleSubmit(e, 'PatientShoulderAssessment'));
+    document.getElementById('kneeForm').addEventListener('submit', (e) => handleSubmit(e, 'PatientKneeScore'));
+    document.getElementById('rand36Form').addEventListener('submit', (e) => handleSubmit(e, 'PatientRAND36'));
+  </script>
+</body>
+</html>
